@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Places EY Took Me</title>
+  <meta name="description" content="A personal map of Songyeon Lim's years at EY — summer programs, home bases, and the client stops along the way.">
+  <meta property="og:title" content="Places EY Took Me">
+  <meta property="og:description" content="5+ years, a lot of PowerPoints, and quite a few boarding passes.">
+  <meta property="og:image" content="https://songyeonlll-ux.github.io/places-ey-took-me/email-hero.png">
+  <meta name="theme-color" content="#F3EEE4">
+  <meta name="robots" content="noindex">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="640">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#start">Skip to the journey</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <section class="ticket-screen" id="ticket">
+    <svg class="watermark" id="watermark" viewBox="0 0 1000 620" aria-hidden="true"></svg>
+    <article class="pass" id="pass">
+      <div class="sheen" aria-hidden="true"></div>
+      <div class="pass-main">
+        <header class="pass-top">
+          <span>Boarding pass</span>
+          <span class="pass-no">No. EY–LIM</span>
+        </header>
+        <h1>Places EY<br>took me</h1>
+        <p class="pass-lead">5+ years, a lot of PowerPoints, and quite a few boarding passes.</p>
+        <dl class="pass-fields">
+          <div>
+            <dt>Passenger</dt>
+            <dd>Songyeon Lim</dd>
+          </div>
+          <div>
+            <dt>Journey</dt>
+            <dd>EY</dd>
+          </div>
+          <div>
+            <dt>Final EY destination</dt>
+            <dd>Nashville</dd>
+          </div>
+        </dl>
+        <!-- Summary route printed on the pass. The full chronology, including returns, lives in script.js. -->
+        <div class="route-row" aria-hidden="true">
+          <div class="route-line"></div>
+          <ol class="route-list">
+            <li><span class="rdot"></span>Chicago</li>
+            <li><span class="rdot"></span>Hoboken / NYC</li>
+            <li><span class="rdot"></span>Nashville</li>
+            <li><span class="rdot"></span>Orlando</li>
+            <li><span class="rdot"></span>Chicago</li>
+          </ol>
+        </div>
+        <button type="button" class="cta" id="start">Start the journey →</button>
+      </div>
+      <div class="perforation" aria-hidden="true"></div>
+      <aside class="stub">
+        <p><span>Carrier</span><strong>EY</strong></p>
+        <p><span>Passenger</span><strong>Lim</strong></p>
+        <p><span>To</span><strong>Nashville</strong></p>
+        <p><span>Years</span><strong>5+</strong></p>
+      </aside>
+    </article>
+    <noscript>
+      <p class="noscript">The interactive map needs JavaScript. The journey runs through Chicago, Hoboken, New York, Nashville, and Orlando.</p>
+    </noscript>
+  </section>
+
+  <main class="journey" id="journey" inert aria-hidden="true">
+    <header class="mast">
+      <p class="eyebrow">Songyeon Lim · EY</p>
+      <h2 id="journey-title" tabindex="-1">Places EY took me</h2>
+    </header>
+
+    <div class="stats" id="stats"></div>
+    <div class="filters" id="filters" role="toolbar" aria-label="Filter the journey"></div>
+
+    <section class="map-section" aria-labelledby="map-label">
+      <div class="section-label">
+        <h3 id="map-label">The route</h3>
+        <p id="coords">Continental U.S.</p>
+      </div>
+      <div class="map-frame">
+        <svg id="map" role="group" aria-label="United States map of the EY journey" viewBox="0 0 1000 620"></svg>
+        <article class="detail is-empty" id="detail"></article>
+      </div>
+      <ul class="legend">
+        <li><i class="lg lg-star" aria-hidden="true"></i> Summer program</li>
+        <li><i class="lg lg-home" aria-hidden="true"></i> Home base</li>
+        <li><i class="lg lg-office" aria-hidden="true"></i> EY office</li>
+        <li><i class="lg lg-dot" aria-hidden="true"></i> Client travel</li>
+        <li><i class="lg lg-next" aria-hidden="true"></i> Next chapter</li>
+      </ul>
+    </section>
+
+    <section class="itin-section" aria-labelledby="itin-label">
+      <div class="section-label">
+        <h3 id="itin-label">Itinerary</h3>
+        <p>In the order it happened</p>
+      </div>
+      <ol class="itinerary" id="itinerary"></ol>
+    </section>
+
+    <footer class="colophon">
+      <p>Dates marked TBD are still being confirmed.</p>
+    </footer>
+  </main>
+
+  <p id="live" class="sr-only" aria-live="polite"></p>
+
+  <script src="land.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
